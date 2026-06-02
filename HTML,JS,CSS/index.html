@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neighborhood Event Portal</title>
+
+    <link rel="stylesheet" href="styles.css">
+    <script src="main.js" defer></script>
+</head>
+
+<body onbeforeunload="return warningMessage()">
+
+    <header id="mainHeader">
+        <h1>Neighborhood Event Portal</h1>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#events">Events</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#register">Register</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section id="home">
+        <div id="welcomeBanner">
+            Welcome to our local events page
+            <span style="color:lightblue;font-weight:bold">
+                Join today and explore fun activities!
+            </span>
+        </div>
+    </section>
+
+    <section>
+        <h2>Search Events</h2>
+
+        <input type="text" id="searchBox" placeholder="Search events">
+
+        <select id="categoryFilter">
+            <option value="All">All</option>
+            <option value="Music">Music</option>
+            <option value="Workshop">Workshop</option>
+            <option value="Sports">Sports</option>
+        </select>
+    </section>
+
+    <section id="events">
+        <h2>Upcoming Events</h2>
+        <div id="eventContainer"></div>
+    </section>
+
+    <section id="gallery">
+        <h2>Event Photos</h2>
+
+        <table>
+            <tr>
+                <td>
+                    <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300"
+                        class="gallery-img"
+                        ondblclick="enlargeImage(this)"
+                        alt="Music Event">
+                </td>
+
+                <td>
+                    <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?w=300"
+                        class="gallery-img"
+                        ondblclick="enlargeImage(this)"
+                        alt="Sports Event">
+                </td>
+
+                <td>
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=300"
+                        class="gallery-img"
+                        ondblclick="enlargeImage(this)"
+                        alt="Workshop Event">
+                </td>
+            </tr>
+
+            <caption>Moments from Community Programs</caption>
+        </table>
+    </section>
+
+    <section id="register">
+        <h2>Event Registration</h2>
+
+        <form id="eventForm">
+
+            <input type="text"
+                name="name"
+                placeholder="Enter your name"
+                autofocus
+                required>
+
+            <input type="email"
+                name="email"
+                placeholder="Enter email"
+                required>
+
+            <input type="date" required>
+
+            <input type="text"
+                id="phone"
+                placeholder="Phone number"
+                onblur="validatePhone()">
+
+            <select name="eventType"
+                id="eventType"
+                onchange="showFee()">
+
+                <option value="">Choose Event</option>
+                <option value="Music">Music</option>
+                <option value="Workshop">Workshop</option>
+                <option value="Sports">Sports</option>
+
+            </select>
+
+            <p id="fee"></p>
+
+            <textarea id="feedback"
+                placeholder="Share your message"
+                onkeydown="countCharacters()"></textarea>
+
+            <p id="charCount">0 Characters</p>
+
+            <button type="submit"
+                onclick="showConfirmation()">
+                Register
+            </button>
+
+            <output id="output"></output>
+
+        </form>
+    </section>
+
+    <section>
+    <h2>Community Event Highlights</h2>
+
+    <video width="400"
+        controls
+        oncanplay="videoReady()">
+
+        <source
+            src="cycling.mp4"
+            type="video/mp4">
+
+    </video>
+
+    <p id="videoMsg"></p>
+</section>
+
+    <section>
+        <button onclick="findLocation()">
+            Find Nearby Events
+        </button>
+
+        <p id="location"></p>
+    </section>
+
+    <footer id="contact">
+        <h3>Contact Us</h3>
+        <p>Email: events@gmail.com</p>
+    </footer>
+
+</body>
+
+</html>
